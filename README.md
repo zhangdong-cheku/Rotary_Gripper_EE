@@ -1,5 +1,9 @@
 # Rotary_Gripper_EE
 旋转手腕开合夹爪末端执行器 Rotary Wrist Gripper End-Effector
+
+<p align="center"> 
+  <img src="pictures/末端执行器.jpg" width="600"/>
+  
 这个夹爪主要面向一些需要「稳定抓取 + 简单控制」的场景。整体结构不复杂，但实用性很强，适合用在各种轻载的机械手、机器人项目里。
 
 物品分拣 / 分拣线辅助
@@ -61,7 +65,7 @@ Summary
 This gripper does not aim for large torque but emphasizes simple and reliable control, making it suitable for light loads and repetitive actions. Whether you are a robot enthusiast, an educational platform, or an engineer who wants to do some lightweight automated testing, you can quickly get started and integrate it into your own system.
 
 <p align="center"> 
-  <img src="pictures/末端执行器.gif" width="800"/>
+  <img src="pictures/末端执行器.gif" width="600"/>
 
 ## 致谢
 感谢项目组成员张钱杰在项目迭代与数据处理中做出的贡献，感谢张东老师在项目方案上的精准指导，也感谢项目组其他成员的通力协作。
