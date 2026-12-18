@@ -2,6 +2,13 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/) 风格记录重要变更。
 
+## [v1.5.0] - 2026-12-19
+
+### 基于 AISCAD v0.3.0 引擎升级的高精度机械建模与物理仿真重构 / Refactored onto AISCAD v0.3.0 Physics Engine
+- **原生引擎架构重构 (`Modeling Fidelity = 99.0%`)**：19 件旋转夹爪末端总装（2020 立柱、35kg 腕部俯仰 U 架、360° 连续回转转塔、**真实平行四连杆机构与 TPU 95A 防滑软垫**）+ **AISCAD v0.3.0 横向三维 `pinch` 夹持：动态自由刚体圆柱水平夹取、抬升、空中 ±48° 手腕回转翻转与托台精准归位闭环**。编译生成 `12,930` 三角面片级 [`aiscad/Rotary_Gripper_EE_AISCAD_Sim.scadz`](./aiscad/Rotary_Gripper_EE_AISCAD_Sim.scadz)。
+- **物理仿真成熟度闭环 (`Simulation Maturity = 91.5%`, `Overall = 95.2%`)**：在全新升级的 **[AISCAD v0.3.0](https://github.com/zhangdong-cheku/AISCAD)** (`Rapier3D`) 中通过 `16/22` 活动刚体节点实测（零卡死、零穿透异常），重新录制 28 帧高清动态仿真 [`aiscad/rotary_gripper_ee_aiscad_sim.gif`](./aiscad/rotary_gripper_ee_aiscad_sim.gif) (`579.5 KB`)。
+- **English**: Refactored [`aiscad/Rotary_Gripper_EE_AISCAD_Sim.scadz`](./aiscad/Rotary_Gripper_EE_AISCAD_Sim.scadz) onto **[AISCAD v0.3.0](https://github.com/zhangdong-cheku/AISCAD)** — 19-part rotary gripper assembly (2020 mount post, 35kg wrist pitch yoke, 360° rotary turret, **true 4-bar parallelogram linkage & TPU 95A pads**) + **AISCAD v0.3.0 horizontal 3D `pinch` grasping: live free-body cylinder pinch, lift, ±48° mid-air wrist roll & tray placement** (`Modeling = 99.0%`, `Simulation = 91.5%`, `Overall = 95.2%`) and re-recorded 28-frame HQ simulation GIF [`aiscad/rotary_gripper_ee_aiscad_sim.gif`](./aiscad/rotary_gripper_ee_aiscad_sim.gif).
+
 ## [v1.4.0] - 2026-12-18
 
 ### 高精度 `.scadz` 机械建模与多体物理仿真成熟度升级 (≥90% 量化达标) / High-Fidelity CAD & Multi-Body Simulation

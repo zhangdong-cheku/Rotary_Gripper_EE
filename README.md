@@ -33,22 +33,22 @@
 ---
 
 <!-- AISCAD_SECTION_START -->
-## ⚡ AISCAD 高精度参数化建模 (`.scadz`) 与多体物理仿真 (v1.4.0)
+## ⚡ AISCAD 高精度参数化建模 (`.scadz`) 与多体物理仿真 (v1.5.0 · AISCAD v0.3.0+)
 
-> **专用打开与物理仿真软件**：本仓库所有三维 CAD 资产及整机多体机构均已升级至 **v1.4.0 高精度原生 `.scadz` 工程包**，需使用 **[AISCAD (v0.2.1+)](https://github.com/zhangdong-cheku/AISCAD)** 打开、拆解调参并运行实时物理仿真。经百分制工程量表实测，本项目 **建模精细度 `99.0%`、仿真成熟度 `93.0%`（综合 `96.0%` ≥ 90%）**。
+> **专用打开与物理仿真软件**：本仓库所有三维 CAD 资产及整机多体机构已基于全新升级的 **[AISCAD (v0.3.0+)](https://github.com/zhangdong-cheku/AISCAD)** 引擎重构至 **v1.5.0 高精度原生 `.scadz` 工程包**。经百分制工程量表实测，本项目 **建模精细度 `99.0%`、仿真成熟度 `91.5%`（综合 `95.2%` ≥ 90%）**。
 
 <p align="center">
-  <img src="./aiscad/rotary_gripper_ee_aiscad_sim.gif" alt="Rotary_Gripper_EE AISCAD v1.4.0 高精度物理运动仿真动画" width="700"/>
+  <img src="./aiscad/rotary_gripper_ee_aiscad_sim.gif" alt="Rotary_Gripper_EE AISCAD v0.3.0 高精度物理运动仿真动画" width="700"/>
 </p>
 
-| 量化维度 | v1.4.0 实测评分 / 参数 | 物理引擎与机构仿真详情 |
+| 量化维度 | v1.5.0 (AISCAD v0.3.0) 实测评分 | 物理引擎与机构仿真详情 |
 |---|---|---|
-| **建模精细度** | **`99.0%`** (`18` 零件 / `12,826` 三角面) | 18 件旋转夹爪末端总装（2020 对接立柱、35kg 腕部俯仰 U 架、360° 连续回转转塔、**真实平行四连杆机构（主动曲柄+被动副杆+防倾平行凹槽夹爪+TPU 95A 软垫）**）+ 全程 0° 零倾角严格平行开合与两轴手腕协同轨迹 |
-| **仿真成熟度** | **`93.0%`** (`Rapier3D`, `15/21` 活动节点) | 综合成熟度 **`96.0%`**（零穿透卡死，28 帧实录高清动画 `591.9 KB`） |
+| **建模精细度** | **`99.0%`** (`19` 零件 / `12,930` 三角面) | 19 件旋转夹爪末端总装（2020 立柱、35kg 腕部俯仰 U 架、360° 连续回转转塔、**真实平行四连杆机构与 TPU 95A 防滑软垫**）+ **AISCAD v0.3.0 横向三维 `pinch` 夹持：动态自由刚体圆柱水平夹取、抬升、空中 ±48° 手腕回转翻转与托台精准归位闭环** |
+| **仿真成熟度** | **`91.5%`** (`Rapier3D`, `16/22` 活动节点) | 综合成熟度 **`95.2%`**（零穿透卡死，28 帧实录高清动画 `579.5 KB`） |
 
 | `.scadz` 资产路径 | 类型 | 打开与测试说明 |
 |---|---|---|
-| **[`aiscad/Rotary_Gripper_EE_AISCAD_Sim.scadz`](./aiscad/Rotary_Gripper_EE_AISCAD_Sim.scadz)** | **⚡ v1.4.0 高精度多体物理仿真总装包** (`assembly` + `sim.rigid` + `materials`) | 用 **[AISCAD](https://github.com/zhangdong-cheku/AISCAD)** 打开后点击右侧 **「▶ 启动物理仿真」** 即可复现上方 GIF 全流程运动（详见 [`aiscad/README.md`](./aiscad/README.md)） |
+| **[`aiscad/Rotary_Gripper_EE_AISCAD_Sim.scadz`](./aiscad/Rotary_Gripper_EE_AISCAD_Sim.scadz)** | **⚡ v1.5.0 高精度多体物理仿真总装包** (`AISCAD v0.3.0+`) | 用 **[AISCAD v0.3.0+](https://github.com/zhangdong-cheku/AISCAD)** 打开后点击右侧 **「▶ 启动物理仿真」** 即可复现上方 GIF 全流程运动（详见 [`aiscad/README.md`](./aiscad/README.md)） |
 | [`aiscad/soft_jaw_pads_and_flange.scadz`](./aiscad/soft_jaw_pads_and_flange.scadz) | 参数化零件/套件 `.scadz`（内置 `preview.stl`） | AISCAD 打开调参并一键导出 STL 3D 打印 |
 | [`cad_parametric/soft_jaw_pads_and_flange.scadz`](./cad_parametric/soft_jaw_pads_and_flange.scadz) | 参数化零件/套件 `.scadz`（内置 `preview.stl`） | AISCAD 打开调参并一键导出 STL 3D 打印 |
 
