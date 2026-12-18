@@ -42,7 +42,7 @@ class MyCallbacks : public NimBLECharacteristicCallbacks {
     Serial.println(cmd);
 
     // === 指令判断 ===
-    if (cmd == "00") {
+    if (cmd == "0" || cmd == "00") {
       clawClosed = !clawClosed;
       if (clawClosed) {
         clawLeft.write(leftClose);

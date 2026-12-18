@@ -1,75 +1,132 @@
-# Rotary_Gripper_EE
-旋转手腕开合夹爪末端执行器 Rotary Wrist Gripper End-Effector
+<div align="center">
 
-<p align="center"> 
-  <img src="pictures/末端执行器.jpg" width="600"/>
-  
-这个夹爪主要面向一些需要「稳定抓取 + 简单控制」的场景。整体结构不复杂，但实用性很强，适合用在各种轻载的机械手、机器人项目里。
+# Rotary Gripper EE
 
-物品分拣 / 分拣线辅助
+**旋转手腕开合夹爪末端执行器（Rotary Wrist Gripper End-Effector）**  
+3 自由度腕部摆动 + 连续旋转 + 平行四连杆夹爪 · 14 件 3D 打印 STL · ESP32-S3 + NimBLE 手机蓝牙无线控制
 
-在分拣应用里，它可以根据设定好的动作节奏去抓取不同尺寸的小物体——比如包裹、小型零件等。配合传感器还能实现自动判断和分流，对轻量级的仓储系统来说相当够用。
+[![License: MIT](https://img.shields.io/badge/License-MIT-f59f00.svg)](./LICENSE)
+[![3D Print](https://img.shields.io/badge/STL-14%20Verified%20Parts-2563eb.svg)](#目录结构与-stl-零件清单)
+[![Firmware](https://img.shields.io/badge/Firmware-ESP32--S3%20NimBLE%20UART-0f766e.svg)](#esp32-s3-引脚定义与-ble-蓝牙控制协议)
+[![Ecosystem](https://img.shields.io/badge/MOOC2.AI-张工的车库-7c3aed.svg)](https://mooc2.ai)
 
-仓储设备的小型自动化任务
+**简体中文** | [English](./README_EN.md)
 
-类似自动存取的小项目里，这个夹爪可以负责把物品从 A 点搬到 B 点。不追求大负载，但胜在定位精度高、动作重复性稳定。对于一些半自动仓储设备，这是非常合适的末端执行器。
+</div>
 
-服务型机器人
+---
 
-在服务机器人上，它能完成一些基本的操作动作，比如夹起物品、按按钮、搬运轻质道具。适合用在酒店迎宾机、人机交互机器人等对“动作温和、操作干净”有要求的环境。
+<p align="center">
+  <img src="./pictures/末端执行器.jpg" alt="旋转手腕开合夹爪末端执行器实物外观" width="600"/>
+</p>
 
-教育 / 科研与实验
+## 项目简介
 
-作为教学用的机械手爪，它的结构容易理解、调试简单，非常适合作为学习“舵机控制”“机械结构”“夹爪运动学”的入门平台。在科研实验中，也常被当作测试平台，用来验证算法或末端控制逻辑。
+**Rotary_Gripper_EE** 是由 **墨刻具身工场 · 张工的车库 · [MOOC2.AI](https://mooc2.ai)** 开源的一款结构紧凑、控制直观的多自由度旋转腕部夹爪末端执行器（基于 **MIT 协议** 开源）。
 
-医疗与精细操作类机器人（轻量级）
+系统采用 **4 路舵机驱动（双开合夹爪连杆 + 360° 连续旋转手腕 + 180° 摆动手腕）** 与全 3D 打印机械件设计，通过 **ESP32-S3 + NimBLE 蓝牙 UART 服务** 即可直接用手机 App（LightBlue / nRF Connect / 蓝牙调试助手）无线操控，非常适合作为 [`6-DOF_Articulated_Robot_ArmV1`](https://github.com/zhangdong-cheku/6-DOF_Articulated_Robot_ArmV1) 的第 6 自由度末端执行器，用于物品分拣、轻载搬运、服务机器人操作及教学实验。
 
-虽然不是医用级产品，但用于实验性质的医疗机器人研究完全没问题，比如夹取小器械、做一些微操作动作。通过 PID 或自定义控制算法，可以实现比较稳定的细小位移。
+<p align="center">
+  <img src="./pictures/末端执行器.gif" alt="旋转手腕开合夹爪末端执行器动作演示" width="600"/>
+</p>
 
-搜救 / 特殊环境的小任务操作
+---
 
-在一些轻量级搜救机器人原型中，它能执行拾取、移动障碍物等基础动作。虽然负载不高，但胜在响应快、结构轻巧，适合装在体积较小的移动平台上。
+## 目录结构与 STL 零件清单
 
-总结
+```text
+Rotary_Gripper_EE/
+├── 机械夹爪STL/                                    # 14 件可直接切片的 3D 打印 STL 文件
+│   ├── 机械夹爪 - 1.机架(35kg舵机）-1.STL          # 主机架（适配 35kg 大扭矩标准舵机）
+│   ├── 机械夹爪 - 2.舵机MG996R-2.STL               # MG996R 舵机参考占位模型
+│   ├── 机械夹爪 - 2.被动杆-2.STL / -3.STL          # 平行四连杆被动杆（左右对称）
+│   ├── 机械夹爪 - 3.主动杆-1.STL / -2.STL          # 平行四连杆主动杆（左右对称）
+│   ├── 机械夹爪 - 3.主动干3-3.STL / -4.STL         # 副驱动连杆（左右对称）
+│   ├── 机械夹爪 - 6.夹爪(凹槽）-1.STL / -2.STL     # 防滑凹槽夹爪指片（左右对称）
+│   ├── 机械夹爪 - 10._ 一字摇臂-1.STL              # 一字舵机摇臂
+│   ├── 机械夹爪 - 舵机摆件-1.STL / 舵机摆件二-1.STL # 腕部摆动连接件
+│   └── 机械夹爪 - 舵机支架-1.STL                   # 舵机固定支架
+├── 四舵机手机蓝牙控制代码/
+│   └── 2025_9_22_position_lock/
+│       ├── 2025_9_22_position_lock.ino            # ESP32-S3 + ESP32Servo + NimBLE 固件
+│       └── 控制说明.txt                           # 蓝牙 UUID、引脚与指令速查表
+├── pictures/                                      # 实物图与动作 GIF
+├── QQ群/                                          # 开源社区交流群二维码
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+└── LICENSE                                        # MIT 开源许可证
+```
 
-这个夹爪不追求大力矩，而是强调 控制简单、可靠、适合轻载与重复动作。无论是机器人爱好者、教育平台，还是想做某些轻量自动化测试的工程师，都能很快上手并整合到自己的系统中。
+---
 
-This gripper is mainly targeted at scenarios that require "stable grasping + simple control". The overall structure is not complicated, but it is highly practical and suitable for use in various light-load mechanical hands and robot projects.
+## ESP32-S3 引脚定义与 BLE 蓝牙控制协议
 
-Item sorting/sorting line assistance
+### 硬件接线（ESP32-S3）
 
-In the sorting application, it can pick up small objects of different sizes - such as packages, small parts, etc. - according to the preset movement rhythm. When combined with sensors, it can also achieve automatic judgment and diversion, which is quite sufficient for lightweight warehousing systems.
+| 功能 | 固件宏定义 | ESP32-S3 引脚 | 舵机类型与行程 |
+|---|---|---:|---|
+| 左夹爪舵机 | `CLAW_LEFT_PIN` | `GPIO 47` | 180° 位置舵机（张开 `35°` / 闭合 `120°`） |
+| 右夹爪舵机 | `CLAW_RIGHT_PIN` | `GPIO 41` | 180° 位置舵机（张开 `140°` / 闭合 `60°`） |
+| 腕部旋转舵机 | `WRIST_ROTATE_PIN` | `GPIO 3` | 360° 连续旋转舵机（停止 `1500 us` / 正转 `1700 us` / 反转 `1300 us`） |
+| 腕部摆动舵机 | `WRIST_SWING_PIN` | `GPIO 2` | 180° 位置舵机（`0°` / `90°` / `180°`，初始 `90°`） |
 
-Small-scale automated tasks for warehousing equipment
+> 4 路舵机请使用独立 `5V~6V` 大电流直流稳压电源供电（建议 ≥ 5A），并与 ESP32-S3 共地。
 
-In small items similar to automatic access, this gripper can be responsible for moving items from point A to point B. It does not pursue large loads, but it excels in high positioning accuracy and stable action repeatability. This is a very suitable end effector for some semi-automatic storage equipment.
+### BLE 蓝牙服务与指令表
 
-Service robot
+- **广播名称**：`ESP32_Servo_Control`
+- **Service UUID**：`6E400001-B5A3-F393-E0A9-E50E24DCCA9E`（Nordic UART 规范）
+- **RX（写入）**：`6E400002-B5A3-F393-E0A9-E50E24DCCA9E`
+- **TX（通知反馈）**：`6E400003-B5A3-F393-E0A9-E50E24DCCA9E`
 
-On the service robot, it can perform some basic operational actions, such as picking up items, pressing buttons, and transporting light props. It is suitable for use in environments such as hotel welcome machines and human-machine interaction robots that have requirements for "gentle movements and clean operation".
+| 发送字符串（UTF-8） | 执行动作 | BLE 通知返回 |
+|---|---|---|
+| `0` 或 `00` | 夹爪闭合 / 张开状态切换 *(v1.1.0 已修复兼容 `0` 与 `00`)* | `claw_closed` / `claw_open` |
+| `360` | 腕部连续正向旋转 | `rotate_cw` |
+| `-360` | 腕部连续反向旋转 | `rotate_ccw` |
+| `S` 或 `s` | 腕部立即停止旋转 | `stop` |
+| `1` / `2` / `3` | 腕部摆动至 `0°`（最左）/ `90°`（居中）/ `180°`（最右） | `swing_0` / `swing_90` / `swing_180` |
 
-Education/Research and experimentation
+---
 
-As a teaching mechanical gripper, its structure is easy to understand and simple to debug, making it very suitable as an introductory platform for learning "servo control", "mechanical structure", and "gripper kinematics". In scientific research experiments, it is also often used as a test platform to verify algorithms or end control logic.
+## 快速开始
 
-Medical and precision operation robots (lightweight)
+1. **切片打印**：使用 Bambu Studio / Cura 打印 [`机械夹爪STL/`](./机械夹爪STL/) 中的结构件（注意 `2.舵机MG996R-2.STL` 为参考占位模型，无需打印）。
+2. **安装依赖库并烧录固件**：
+   - 在 Arduino IDE 中安装 **`ESP32Servo`** 与 **`NimBLE-Arduino`** 库。
+   - 打开 [`四舵机手机蓝牙控制代码/2025_9_22_position_lock/2025_9_22_position_lock.ino`](./四舵机手机蓝牙控制代码/2025_9_22_position_lock/2025_9_22_position_lock.ino) 并上传至 ESP32-S3。
+3. **手机蓝牙联调**：打开 LightBlue / nRF Connect 扫描连接 **`ESP32_Servo_Control`**，向 RX 特征值写入上述 UTF-8 指令即可操控夹爪与腕部动作。
 
-Although it is not a medical-grade product, it is completely fine for experimental medical robot research, such as picking up small instruments and performing some micro-operation actions. Relatively stable fine displacements can be achieved through PID or custom control algorithms.
+---
 
-Search and rescue/small task operations in special environments
+## MOOC2.AI · 墨刻具身工场开源生态
 
-In some lightweight search and rescue robot prototypes, it can perform basic actions such as picking up and moving obstacles. Although the load is not high, it has the advantages of fast response and light structure, making it suitable for installation on small-sized mobile platforms.
+| 类别 | 开源仓库 | 简介 |
+|---|---|---|
+| 参数化 CAD & 仿真 | [AISCAD](https://github.com/zhangdong-cheku/AISCAD) | 开源参数化 3D CAD、`.scadz` 多零件拆装、MuJoCo/Rapier 物理仿真、FEM 与离线 AI 建模工作台 |
+| 末端执行器 | **[Rotary_Gripper_EE](https://github.com/zhangdong-cheku/Rotary_Gripper_EE)** | **本项目**：旋转手腕开合夹爪末端执行器（14 件 STL + ESP32-S3 BLE 四舵机控制） |
+| 末端执行器 | [Multi-Finger-Dexterous-Manipulator](https://github.com/zhangdong-cheku/Multi-Finger-Dexterous-Manipulator) | 10 舵机五指多自由度灵巧手 |
+| 机械臂与关节 | [6-DOF_Articulated_Robot_ArmV1](https://github.com/zhangdong-cheku/6-DOF_Articulated_Robot_ArmV1) | 六自由度关节式机械臂（推荐搭配本夹爪作为第 6 自由度末端） |
+| 机械臂与关节 | [3D-Printed-Cycloidal-Drive-V1](https://github.com/zhangdong-cheku/3D-Printed-Cycloidal-Drive-V1) | 70.115:1 行星摆线复合减速机 |
+| 机械臂与关节 | [3D-Printed-Cycloidal-Drive-V2](https://github.com/zhangdong-cheku/3D-Printed-Cycloidal-Drive-V2) | 225:1 双摆线关节执行器 |
+| 机械臂与关节 | [MOOC2_ROBOT](https://github.com/zhangdong-cheku/MOOC2_ROBOT) | 木克兔桌面具身机械臂 |
+| 感知与遥操作 | [Embodied_Perception_Head](https://github.com/zhangdong-cheku/Embodied_Perception_Head) | 仿生多舵机具身感知头 |
+| 感知与遥操作 | [Embodied_Learning_Operator](https://github.com/zhangdong-cheku/Embodied_Learning_Operator) | 4 路 AS5600 具身学习操控器 |
+| 感知与遥操作 | [Hand-Vision-Perception-System](https://github.com/zhangdong-cheku/Hand-Vision-Perception-System) | 手部视觉姿态感知系统 |
+| 感知与遥操作 | [Robotic-Arm-Teleoperation-System](https://github.com/zhangdong-cheku/Robotic-Arm-Teleoperation-System) | 机械臂远程遥操作系统 |
+| 移动与整机平台 | [VLS-AGV](https://github.com/zhangdong-cheku/VLS-AGV) | 垂直滑台自主机器人小车 |
+| 移动与整机平台 | [Dual-Arm_Wheeled_Robot](https://github.com/zhangdong-cheku/Dual-Arm_Wheeled_Robot) | 双臂轮式具身机器人整机路线图 |
 
-Summary
+---
 
-This gripper does not aim for large torque but emphasizes simple and reliable control, making it suitable for light loads and repetitive actions. Whether you are a robot enthusiast, an educational platform, or an engineer who wants to do some lightweight automated testing, you can quickly get started and integrate it into your own system.
+## 致谢与社区
 
-<p align="center"> 
-  <img src="pictures/末端执行器.gif" width="600"/>
+感谢项目组成员 **张钱杰** 在机械夹爪结构设计与蓝牙控制调试中的贡献，感谢 **张冬老师** 在项目方案上的精准指导，也感谢项目组其他成员的通力协作。
 
-## 致谢
-感谢项目组成员张钱杰在项目迭代与数据处理中做出的贡献，感谢张东老师在项目方案上的精准指导，也感谢项目组其他成员的通力协作。
+<p align="center">
+  <img src="./QQ群/QQ群.png" alt="开源社区交流 QQ 群二维码" width="320"/>
+</p>
 
-# 加入社区
-<p align="center">  
-  <img src="QQ群/QQ群.png" width="400"/>
+## 开源协议
+
+本项目基于 **[MIT License](./LICENSE)** 开源。详情请参阅 [CONTRIBUTING.md](./CONTRIBUTING.md) 与 [CHANGELOG.md](./CHANGELOG.md)。
