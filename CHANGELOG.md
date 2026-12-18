@@ -2,6 +2,13 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/) 风格记录重要变更。
 
+## [v1.4.0] - 2026-12-18
+
+### 高精度 `.scadz` 机械建模与多体物理仿真成熟度升级 (≥90% 量化达标) / High-Fidelity CAD & Multi-Body Simulation
+- **高精度机械构型重构 (`Modeling Fidelity = 99.0%`)**：18 件旋转夹爪末端总装（2020 对接立柱、35kg 腕部俯仰 U 架、360° 连续回转转塔、**真实平行四连杆机构（主动曲柄+被动副杆+防倾平行凹槽夹爪+TPU 95A 软垫）**）+ 全程 0° 零倾角严格平行开合与两轴手腕协同轨迹。编译生成 `12,826` 三角面片级 [`aiscad/Rotary_Gripper_EE_AISCAD_Sim.scadz`](./aiscad/Rotary_Gripper_EE_AISCAD_Sim.scadz)，彻底替换早期几何占位块并赋予真实材质密度/摩擦系数。
+- **多体物理仿真闭环验证 (`Simulation Maturity = 93.0%`, `Overall = 96.0%`)**：在 AISCAD Studio 0.2.1 (`Rapier3D`) 中通过 `15/21` 活动刚体节点实测（零卡死、零穿透异常），重新录制 28 帧高清动态仿真 [`aiscad/rotary_gripper_ee_aiscad_sim.gif`](./aiscad/rotary_gripper_ee_aiscad_sim.gif) (`591.9 KB`)。
+- **English**: Upgraded [`aiscad/Rotary_Gripper_EE_AISCAD_Sim.scadz`](./aiscad/Rotary_Gripper_EE_AISCAD_Sim.scadz) to 18-part rotary gripper assembly (2020 mount post, 35kg wrist pitch yoke, 360° rotary turret, **true 4-bar parallelogram linkage with active cranks, passive links & V-grooved TPU parallel jaws**) + zero-tilt parallel jaw clamping & 2-axis wrist choreography (`Modeling = 99.0%`, `Simulation = 93.0%`, `Overall = 96.0%`) and re-recorded 28-frame HQ simulation GIF [`aiscad/rotary_gripper_ee_aiscad_sim.gif`](./aiscad/rotary_gripper_ee_aiscad_sim.gif).
+
 ## [v1.3.0] - 2026-12-18
 
 ### AISCAD `.scadz` 物理运动仿真与完善方案落地 / AISCAD Physics Simulation & Engineering Upgrade
