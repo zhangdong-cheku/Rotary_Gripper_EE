@@ -2,7 +2,7 @@
 #include <NimBLEDevice.h>
 
 // ============================================================================
-// Rotary_Gripper_EE — ESP32-S3 BLE 四舵机末端执行器优化固件 (v1.2.0)
+// Rotary_Gripper_EE — ESP32-S3 BLE 四舵机末端执行器优化固件 (v1.3.0)
 // 新增特性：
 //   1. 蓝牙断连自动停止连续旋转舵机（防线缆缠绕拉断）
 //   2. 连续旋转 10 秒安全看门狗自动停转（WRIST_ROTATE_MAX_MS）
@@ -127,7 +127,7 @@ class MyServerCallbacks : public NimBLEServerCallbacks {
 
 void setup() {
   Serial.begin(115200);
-  Serial.println("\n=== Rotary_Gripper_EE ESP32-S3 BLE 控制启动 (v1.2.0) ===");
+  Serial.println("\n=== Rotary_Gripper_EE ESP32-S3 BLE 控制启动 (v1.3.0) ===");
 
   clawLeft.attach(CLAW_LEFT_PIN);
   clawRight.attach(CLAW_RIGHT_PIN);
@@ -139,7 +139,7 @@ void setup() {
   wristSwing.write(90);
   Serial.println("✅ 4 路舵机初始化完成（夹爪张开，腕部居中停止）");
 
-  NimBLEDevice::init("ESP32_Servo_BLE");
+  NimBLEDevice::init("ESP32_Servo_Control");
   NimBLEServer* pServer = NimBLEDevice::createServer();
   pServer->setCallbacks(new MyServerCallbacks());
 

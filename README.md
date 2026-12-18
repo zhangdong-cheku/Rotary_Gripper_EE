@@ -32,6 +32,29 @@
 
 ---
 
+<!-- AISCAD_SECTION_START -->
+## ⚡ AISCAD 参数化 CAD (`.scadz`) 与物理运动仿真 (v1.3.0)
+
+> **专用打开与物理仿真软件**：本仓库所有参数化 CAD 资产及整机多体运动机构均已提供原生 **`.scadz`** 工程包，需使用 **[AISCAD (v0.2.1+)](https://github.com/zhangdong-cheku/AISCAD)** 打开、调参拆解并运行刚体物理仿真（已通过 Manifold 几何编译与 `Rapier3D` `15` 刚体节点动态仿真测试）。
+
+<p align="center">
+  <img src="./aiscad/rotary_gripper_ee_aiscad_sim.gif" alt="Rotary_Gripper_EE AISCAD 物理运动仿真动画" width="680"/>
+</p>
+
+| `.scadz` 资产路径 | 类型 | 打开与测试说明 |
+|---|---|---|
+| **[`aiscad/Rotary_Gripper_EE_AISCAD_Sim.scadz`](./aiscad/Rotary_Gripper_EE_AISCAD_Sim.scadz)** | **⚡ 多部件物理运动仿真总装包** (`assembly` + `sim.rigid`) | 用 **[AISCAD](https://github.com/zhangdong-cheku/AISCAD)** 打开后点击右侧 **「▶ 启动物理仿真」** 即可复现上方 GIF 运动（详细说明见 [`aiscad/README.md`](./aiscad/README.md)） |
+| [`aiscad/soft_jaw_pads_and_flange.scadz`](./aiscad/soft_jaw_pads_and_flange.scadz) | 参数化零件/套件 `.scadz`（内置 `preview.stl`） | AISCAD 打开调参并一键导出 STL 3D 打印 |
+| [`cad_parametric/soft_jaw_pads_and_flange.scadz`](./cad_parametric/soft_jaw_pads_and_flange.scadz) | 参数化零件/套件 `.scadz`（内置 `preview.stl`） | AISCAD 打开调参并一键导出 STL 3D 打印 |
+
+### v1.3.0 工程升级要点
+- 统一 `2025_9_22_position_lock.ino` 中 `NimBLEDevice::init` 与广播名称为 `ESP32_Servo_Control`，解决手机蓝牙扫描双名不一致问题。
+- 基于夹爪四连杆 STL 实测杆长（主动杆 `55.8 mm`、夹爪 `97.1 mm`）在 [`sdk/gripper_protocol.py`](./sdk/gripper_protocol.py) 中建立 11 点非线性开口插值表 `JAW_OPENING_LUT_MM`（消除线性近似在中位 ~12 mm 的几何误差）。
+- 渲染导出 TPU 软指垫 [`cad_parametric/stl/soft_jaw_pads_and_flange.stl`](./cad_parametric/stl/soft_jaw_pads_and_flange.stl)，并在 CI 中新增 ESP32-S3 NimBLE 固件编译。
+
+---
+<!-- AISCAD_SECTION_END -->
+
 ## 目录结构与 STL 零件清单
 
 ```text

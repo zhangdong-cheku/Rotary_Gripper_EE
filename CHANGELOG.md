@@ -2,6 +2,14 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/) 风格记录重要变更。
 
+## [v1.3.0] - 2026-12-18
+
+### AISCAD `.scadz` 物理运动仿真与完善方案落地 / AISCAD Physics Simulation & Engineering Upgrade
+- **AISCAD 原生 `.scadz` 与物理仿真 GIF**：为全部参数化 CAD 资产添加 `.scadz` 工程包，并构建多部件刚体物理仿真总装 [`aiscad/Rotary_Gripper_EE_AISCAD_Sim.scadz`](./aiscad/Rotary_Gripper_EE_AISCAD_Sim.scadz)，在 AISCAD Studio 0.2.1 (`Rapier3D`) 实测通过并录制动态仿真 [`aiscad/rotary_gripper_ee_aiscad_sim.gif`](./aiscad/rotary_gripper_ee_aiscad_sim.gif)。
+- 统一 `2025_9_22_position_lock.ino` 中 `NimBLEDevice::init` 与广播名称为 `ESP32_Servo_Control`，解决手机蓝牙扫描双名不一致问题。
+- 基于夹爪四连杆 STL 实测杆长（主动杆 `55.8 mm`、夹爪 `97.1 mm`）在 [`sdk/gripper_protocol.py`](./sdk/gripper_protocol.py) 中建立 11 点非线性开口插值表 `JAW_OPENING_LUT_MM`（消除线性近似在中位 ~12 mm 的几何误差）。
+- 渲染导出 TPU 软指垫 [`cad_parametric/stl/soft_jaw_pads_and_flange.stl`](./cad_parametric/stl/soft_jaw_pads_and_flange.stl)，并在 CI 中新增 ESP32-S3 NimBLE 固件编译。
+
 ## [v1.2.0] - 2026-12-18
 
 ### 深度代码优化、参数化设计与全套工程方案 / Code, Design & Turnkey Solution Upgrade

@@ -32,6 +32,29 @@ Driven by **4 servos** (dual parallel-linkage gripper jaws, a 360° continuous-r
 
 ---
 
+<!-- AISCAD_SECTION_START -->
+## ⚡ AISCAD Parametric CAD (`.scadz`) & Physics Simulation (v1.3.0)
+
+> **Required CAD & Simulation Tool**: All parametric CAD assets and multi-body mechanism assemblies in this repository include native **`.scadz`** archives designed to be opened, customized, and simulated in **[AISCAD (v0.2.1+)](https://github.com/zhangdong-cheku/AISCAD)** (verified with Manifold CSG compilation and `Rapier3D` `15`-node rigid-body dynamics).
+
+<p align="center">
+  <img src="./aiscad/rotary_gripper_ee_aiscad_sim.gif" alt="Rotary_Gripper_EE AISCAD Physics Simulation GIF" width="680"/>
+</p>
+
+| `.scadz` Archive | Type | How to Open & Simulate |
+|---|---|---|
+| **[`aiscad/Rotary_Gripper_EE_AISCAD_Sim.scadz`](./aiscad/Rotary_Gripper_EE_AISCAD_Sim.scadz)** | **⚡ Multi-Body Physics Simulation Assembly** (`assembly` + `sim.rigid`) | Open in **[AISCAD](https://github.com/zhangdong-cheku/AISCAD)** and click **"▶ Start Physics Simulation"** to run live dynamics (see [`aiscad/README.md`](./aiscad/README.md)) |
+| [`aiscad/soft_jaw_pads_and_flange.scadz`](./aiscad/soft_jaw_pads_and_flange.scadz) | Parametric Part/Kit `.scadz` (with `preview.stl`) | Open in AISCAD Customizer & export printable STL |
+| [`cad_parametric/soft_jaw_pads_and_flange.scadz`](./cad_parametric/soft_jaw_pads_and_flange.scadz) | Parametric Part/Kit `.scadz` (with `preview.stl`) | Open in AISCAD Customizer & export printable STL |
+
+### v1.3.0 Engineering Highlights
+- Unified `NimBLEDevice::init` and advertising name to `ESP32_Servo_Control` in `2025_9_22_position_lock.ino`.
+- Replaced naive linear opening scaling in [`sdk/gripper_protocol.py`](./sdk/gripper_protocol.py) with a calibrated 11-point 4-bar parallel linkage lookup table (`JAW_OPENING_LUT_MM`).
+- Compiled printable TPU jaw pad [`cad_parametric/stl/soft_jaw_pads_and_flange.stl`](./cad_parametric/stl/soft_jaw_pads_and_flange.stl) and added ESP32-S3 firmware build CI.
+
+---
+<!-- AISCAD_SECTION_END -->
+
 ## Repository Structure & STL Parts
 
 ```text
